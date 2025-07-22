@@ -1,7 +1,12 @@
 <%= form_with model: document do |form| %>
   <div>
-    <%= form.label :title %>
+    <%= form.label :Título %>
     <%= form.text_field :title %>
+  </div>
+
+  <div>
+    <%= form.label :Descrição, style: "display: block" %>
+    <%= form.rich_text_area :description %>
   </div>
 
   <div>
