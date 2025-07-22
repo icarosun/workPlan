@@ -1,4 +1,7 @@
 <h1><%= @document.title %></h1>
 
+<p><%= @document.description %></p>
+
 <%= link_to "Back", documents_path %>
 <%= link_to "Edit", edit_document_path(@document) %>
+<%= button_to "Delete", @document, method: :delete, data: { turbo_confirm: "Are you sure?" } %>

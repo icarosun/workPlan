@@ -1,5 +1,5 @@
 class DocumentsController < ApplicationController
-  before_action :set_document, only: %i[ show edit update ]
+  before_action :set_document, only: %i[ show edit update destroy ]
 
   def index
     @documents = Document.all
@@ -32,12 +32,17 @@ class DocumentsController < ApplicationController
     end
   end
 
+  def destroy
+    @document.destroy
+    redirect_to documents_path
+  end
+
   private
     def set_document
       @document = Document.find(params[:id])
     end
 
     def document_params
-      params.expect(document: [ :title ])
+      params.expect(document: [ :title, :description ])
     end
 end
