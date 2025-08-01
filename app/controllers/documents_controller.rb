@@ -1,5 +1,5 @@
 class DocumentsController < ApplicationController
-  before_action :set_document, only: %i[ show edit update destroy ]
+  before_action :set_document, only: %i[ show edit update destroy pdf download ]
 
   def index
     @documents = Document.all
@@ -35,6 +35,18 @@ class DocumentsController < ApplicationController
   def destroy
     @document.destroy
     redirect_to documents_path
+  end
+
+  def download
+    pdf = Prawn::Document.new
+    pdf.text @document.title
+    send_data(pdf.render, filename: "Hello.pdf", type: 'application/pdf')
+  end
+
+  def pdf
+    pdf = Prawn::Document.new
+    pdf.text @document.title
+    send_data(pdf.render, filename: "#{@document.title}.pdf", type: 'application/pdf', disposition: 'inline')
   end
 
   private

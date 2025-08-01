@@ -10,7 +10,8 @@ Rails.application.routes.draw do
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
 
   resources :documents
-  resources :pdfs, only: [ :show ]
+  get "documents/download/:id", to: "documents#download", as: "download_document"
+  get "documents/pdf/:id", to: "documents#pdf", as: "pdf_document"
   # Defines the root path route ("/")
   root "documents#index"
 end
